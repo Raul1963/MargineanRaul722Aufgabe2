@@ -110,4 +110,13 @@ public class KrankenhausController {
         System.out.println(krankenhausService.filterPatientByDiagnosis(diagnosis));
     }
 
+    /**
+     * Displays clients who bought a product in a specific season.
+     *
+     * @param krankheit The krankheit to filter clients by.
+     */
+    public void viewPatientsByKrankheit(String krankheit){
+        System.out.println(krankenhausService.viewPatientsByKrankheit(krankheit));
+    }
+
 }

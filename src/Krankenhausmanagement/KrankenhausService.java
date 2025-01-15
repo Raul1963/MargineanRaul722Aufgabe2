@@ -5,6 +5,7 @@ import Krankenhausmanagement.Model.Patienten;
 import Krankenhausmanagement.Repository.MedikamentenRepo;
 import Krankenhausmanagement.Repository.PatientenRepo;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -124,6 +125,22 @@ public class KrankenhausService {
      */
     public List<Patienten> filterPatientByDiagnosis(String diagnosis){
         return patientenRepo.getAll().stream().filter(k-> Objects.equals(k.getDiagnose(), diagnosis)).toList();
+    }
+    public List<Patienten> viewPatientsByKrankheit(String krankheit){
+        List<Patienten> kunde = patientenRepo.getAll();
+        List<Patienten> filteredKunde = new ArrayList<>();
+        for(Patienten k: kunde){
+            boolean found = false;
+            for(Medikamente p:k.getMedikamenteList()){
+                if(Objects.equals(p.getKrankheit(), krankheit)){
+                    found = true;
+                }
+            }
+            if(found){
+                filteredKunde.add(k);
+            }
+        }
+        return filteredKunde;
     }
 
 

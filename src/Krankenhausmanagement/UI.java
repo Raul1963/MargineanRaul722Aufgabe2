@@ -40,6 +40,7 @@ public class UI {
                     9. Update medikament
                     10. Get all medikament
                     11. Filter Patient by diagnosis
+                    12. Filter patient by krankheit
 
                     0. Exit
                     """);
@@ -82,7 +83,9 @@ public class UI {
                     break;
                 case "11":
                     krankenhausController.filterPatientBydiagnosis(scanner.nextLine());
-                default:
+                case "12":
+                    krankenhausController.viewPatientsByKrankheit(scanner.nextLine());
+                    default:
             }
         }
     }
