@@ -29,16 +29,17 @@ public class UI {
             System.out.print("""
                     Select an option:
 
-                    1. Add Kunde
-                    2. Remove Kunde
-                    3. Get Kunde by Id
-                    4. Update Kunde
-                    5. Get all Kundes
-                    6. Add Produkt
-                    7. Remove Produkt
-                    8. Get Produkt by Id
-                    9. Update Produkt
-                    10. Get all Produkt
+                    1. Add Patient
+                    2. Remove Patient
+                    3. Get Patient by Id
+                    4. Update Patient
+                    5. Get all Patient
+                    6. Add medikament
+                    7. Remove medikament
+                    8. Get medikament by Id
+                    9. Update medikament
+                    10. Get all medikament
+                    11. Filter Patient by diagnosis
 
                     0. Exit
                     """);
@@ -79,6 +80,8 @@ public class UI {
                 case "10":
                     krankenhausController.getAllMedikament();
                     break;
+                case "11":
+                    krankenhausController.filterPatientBydiagnosis(scanner.nextLine());
                 default:
             }
         }

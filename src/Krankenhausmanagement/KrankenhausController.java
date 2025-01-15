@@ -101,4 +101,13 @@ public class KrankenhausController {
         return krankenhausService.findMedikament(name);
     }
 
+    /**
+     * Filters clients by their location.
+     *
+     * @param diagnosis The location to filter client by.
+     */
+    public void filterPatientBydiagnosis(String diagnosis){
+        System.out.println(krankenhausService.filterPatientByDiagnosis(diagnosis));
+    }
+
 }

@@ -6,6 +6,7 @@ import Krankenhausmanagement.Repository.MedikamentenRepo;
 import Krankenhausmanagement.Repository.PatientenRepo;
 
 import java.util.List;
+import java.util.Objects;
 
 public class KrankenhausService {
     private final PatientenRepo patientenRepo;
@@ -116,5 +117,14 @@ public class KrankenhausService {
     public Medikamente findMedikament(String name){
         return medikamentenRepo.get(name);
     }
+    /**
+     * Filters the clients by their city.
+     * @param diagnosis   The city to filter clients by.
+     * @return      List of clients filtered by city.
+     */
+    public List<Patienten> filterPatientByDiagnosis(String diagnosis){
+        return patientenRepo.getAll().stream().filter(k-> Objects.equals(k.getDiagnose(), diagnosis)).toList();
+    }
+
 
 }
