@@ -118,5 +118,14 @@ public class KrankenhausController {
     public void viewPatientsByKrankheit(String krankheit){
         System.out.println(krankenhausService.viewPatientsByKrankheit(krankheit));
     }
+    /**
+     * Sorts and displays the products of a specific client.
+     *
+     * @param kunde The ID of the client whose products should be sorted.
+     * @param sorting The sorting order (e.g., "aufsteigend" or "absteigend").
+     */
+    public void sortProducts(int kunde,String sorting){
+        System.out.println(krankenhausService.sortProducts(kunde,sorting));
+    }
 
 }

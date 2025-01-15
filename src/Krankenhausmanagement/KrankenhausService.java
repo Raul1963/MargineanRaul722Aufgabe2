@@ -142,6 +142,22 @@ public class KrankenhausService {
         }
         return filteredKunde;
     }
-
+    /**
+     * Sorts and displays the products of a specific client.
+     *
+     * @param kunde The ID of the client whose products should be sorted.
+     * @param sorting The sorting order (e.g., "aufsteigend" or "absteigend").
+     * @return a sorted list.
+     */
+    public List<Medikamente> sortProducts(int kunde,String sorting){
+        List<Medikamente> produkt = patientenRepo.get(kunde).getMedikamenteList();
+        if(sorting.equals("aufsteigend")){
+            produkt.sort((p1,p2)->p1.getName().compareTo(p2.getName()));
+        }
+        else if(sorting.equals("absteigend")){
+            produkt.sort((p1,p2)->p2.getName().compareTo(p1.getName()));
+        }
+        return produkt;
+    }
 
 }

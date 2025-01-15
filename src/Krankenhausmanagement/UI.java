@@ -41,6 +41,7 @@ public class UI {
                     10. Get all medikament
                     11. Filter Patient by diagnosis
                     12. Filter patient by krankheit
+                    13. Sort medikamente
 
                     0. Exit
                     """);
@@ -85,6 +86,8 @@ public class UI {
                     krankenhausController.filterPatientBydiagnosis(scanner.nextLine());
                 case "12":
                     krankenhausController.viewPatientsByKrankheit(scanner.nextLine());
+                case "13":
+                    krankenhausController.sortProducts(readPatientId(scanner),readSorter(scanner));
                     default:
             }
         }
@@ -192,5 +195,16 @@ public class UI {
     public String readMedikamentName(Scanner scanner) {
         System.out.println("Enter Medikament name: ");
         return scanner.nextLine();
+    }
+    /**
+     * Reads an object sorter type from the user input.
+     *
+     * @param scanner The Scanner object used to read user input.
+     * @return The object sorter type entered by the user.
+     */
+    public String readSorter(Scanner scanner){
+        System.out.println("Enter aufsteigend oder absteigend: ");
+        String sort = scanner.nextLine();
+        return sort;
     }
 }
